@@ -1,0 +1,5 @@
+# Fetch prices every 30 minutes. Install with: crontab -e
+*/30 * * * * cd /opt/metal-price-tracker && .venv/bin/python scraper.py >> logs/scraper.log 2>&1
+
+# Clean up old debug screenshots once a week
+0 3 * * 0 find /opt/metal-price-tracker/logs -name "*.png" -mtime +7 -delete

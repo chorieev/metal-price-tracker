@@ -1,0 +1,14 @@
+[Unit]
+Description=Aluminium and PVC price Telegram bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/metal-price-tracker
+ExecStart=/opt/metal-price-tracker/.venv/bin/python bot.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
