@@ -14,7 +14,7 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
-from config import HEADLESS, INSTRUMENTS, USE_UC
+from config import HEADLESS, INSTRUMENTS, PROXY_SERVER, USE_UC
 from db import init_db, save_price
 
 PRICE_SELECTOR = '[data-test="instrument-price-last"]'
@@ -38,13 +38,18 @@ log = logging.getLogger("scraper")
 
 
 def common_arguments():
-    return [
+    args = [
         "--no-sandbox",
         "--disable-dev-shm-usage",
         "--disable-gpu",
         "--window-size=1366,900",
         "--lang=en-US",
+        # Images are not needed for the price and make up most of the page weight
+        "--blink-settings=imagesEnabled=false",
     ]
+    if PROXY_SERVER:
+        args.append(f"--proxy-server={PROXY_SERVER}")
+    return args
 
 
 def build_uc_driver():
