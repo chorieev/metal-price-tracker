@@ -6,7 +6,7 @@
 
 | Latest prices in the bot | Excel export |
 |---|---|
-| <img src="docs/bot.png" width="380"> | <img src="docs/excel.png" width="520"> |
+| <img src="docs/bot.jpg" width="380"> | <img src="docs/excel.jpg" width="520"> |
 
 ---
 
